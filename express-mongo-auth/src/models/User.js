@@ -40,7 +40,6 @@ const UserSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-// Virtual: edad calculada
 UserSchema.virtual('age').get(function() {
     if (!this.birthdate) return null;
     const diff = Date.now() - this.birthdate.getTime();

@@ -8,6 +8,7 @@ import userRoutes from './routes/users.routes.js';
 import seedRoles from './utils/seedRoles.js';
 import seedUsers from './utils/seedUsers.js';
 import viewsRoutes from './routes/views.routes.js';
+import rolesRoutes from './routes/roles.routes.js';
 dotenv.config();
 
 const app = express();
@@ -42,6 +43,8 @@ mongoose.connect(process.env.MONGODB_URI, { autoIndex: true })
         console.log('Mongo connected');
         await seedRoles();
         await seedUsers();
+        // Rutas de API
+        app.use('/api/roles', rolesRoutes);
         // Rutas de vistas (frontend)
         app.use('/', viewsRoutes);
         app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));

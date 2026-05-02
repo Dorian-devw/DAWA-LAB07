@@ -1,4 +1,5 @@
 import userRepository from '../repositories/UserRepository.js';
+import roleRepository from '../repositories/RoleRepository.js';
 
 class UserService {
 
@@ -40,6 +41,43 @@ class UserService {
         const allowed = ['name','lastName','phoneNumber','birthdate','url_profile','address'];
         const data = {};
         for (const k of allowed) if (k in payload) data[k] = payload[k];
+
+        const updated = await userRepository.update(id, data);
+        if (!updated) {
+            const err = new Error('Usuario no encontrado');
+            err.status = 404;
+            throw err;
+        }
+        return {
+            id: updated._id,
+            email: updated.email,
+            name: updated.name,
+            lastName: updated.lastName,
+            phoneNumber: updated.phoneNumber,
+            birthdate: updated.birthdate,
+            url_profile: updated.url_profile,
+            address: updated.address,
+            roles: updated.roles.map(r => r.name)
+        };
+    }
+
+    async updateById(id, payload) {
+        // Admin-level update: allow updating profile fields and roles
+        const allowed = ['name','lastName','phoneNumber','birthdate','url_profile','address','roles'];
+        const data = {};
+        for (const k of allowed) if (k in payload) data[k] = payload[k];
+
+        if ('roles' in payload) {
+            if (!Array.isArray(data.roles) || data.roles.length !== 1) {
+                const err = new Error('Debe asignarse exactamente un rol al usuario');
+                err.status = 400;
+                throw err;
+            }
+            const roleName = data.roles[0];
+            let roleDoc = await roleRepository.findByName(roleName);
+            if (!roleDoc) roleDoc = await roleRepository.create({ name: roleName });
+            data.roles = [roleDoc._id];
+        }
 
         const updated = await userRepository.update(id, data);
         if (!updated) {

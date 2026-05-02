@@ -5,7 +5,7 @@ import roleRepository from '../repositories/RoleRepository.js';
 
 class AuthService {
 
-    async signUp({ email, password, name, lastName, phoneNumber, birthdate, url_profile, address, roles = ['user'] }) {
+    async signUp({ email, password, name, lastName, phoneNumber, birthdate, url_profile, address }) {
         const existing = await userRepository.findByEmail(email);
         if (existing) {
             const err = new Error('El email ya se encuentra en uso');
@@ -13,7 +13,6 @@ class AuthService {
             throw err;
         }
 
-        // Validaciones del password (plain) antes de encriptar
         if (typeof password !== 'string' || password.length < 8) {
             const err = new Error('El password debe tener al menos 8 caracteres');
             err.status = 400;
@@ -25,17 +24,14 @@ class AuthService {
             throw err;
         }
 
-        //lógica par encriptar el password
         const saltRounds = parseInt(process.env.BCRYPT_SALT_ROUNDS ?? '10', 10);
         const hashed = await bcrypt.hash(password, saltRounds);
 
-        // Asignar los role ids
-        const roleDocs = [];
-        for (const r of roles) {
-            let roleDoc = await roleRepository.findByName(r);
-            if (!roleDoc) roleDoc = await roleRepository.create({ name: r });
-            roleDocs.push(roleDoc._id);
-        }
+        // Forzar rol por defecto 'user' al registrar (no permitir crear admin desde signup)
+        const defaultRoleName = 'user';
+        let roleDoc = await roleRepository.findByName(defaultRoleName);
+        if (!roleDoc) roleDoc = await roleRepository.create({ name: defaultRoleName });
+        const roleDocs = [roleDoc._id];
 
         const user = await userRepository.create({
             email,
@@ -79,7 +75,6 @@ class AuthService {
                 expiresIn: process.env.JWT_EXPIRES_IN || '1h' 
             }
         );
-        // console.log("Verify:", jwt.verify(token, process.env.JWT_SECRET));
 
         return { token };
     }

@@ -20,6 +20,27 @@ class UserController {
         }
     }
 
+    async getById(req, res, next) {
+        try {
+            const id = req.params.id;
+            const user = await userService.getById(id);
+            res.status(200).json(user);
+        } catch (err) {
+            next(err);
+        }
+    }
+
+    async updateById(req, res, next) {
+        try {
+            const id = req.params.id;
+            const payload = req.body;
+            const updated = await userService.updateById(id, payload);
+            res.status(200).json(updated);
+        } catch (err) {
+            next(err);
+        }
+    }
+
     async updateMe(req, res, next) {
         try {
             const payload = req.body;

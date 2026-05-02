@@ -5,12 +5,11 @@ import authorize from '../middlewares/authorize.js';
 
 const router = express.Router();
 
-// GET /api/users (solo el rol Admin)
 router.get('/', authenticate, authorize(['admin']), UserController.getAll);
 
-// GET /api/users/me (cualquier usuario autenticado)
 router.get('/me', authenticate, authorize([]), UserController.getMe);
-// PUT /api/users/me -> actualizar perfil del usuario autenticado
+router.get('/:id', authenticate, authorize(['admin']), UserController.getById);
+router.put('/:id', authenticate, authorize(['admin']), UserController.updateById);
 router.put('/me', authenticate, authorize([]), UserController.updateMe);
 
 export default router;

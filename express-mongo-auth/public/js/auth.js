@@ -1,4 +1,3 @@
-// Manejo de SignIn y SignUp, almacenamiento de token en sessionStorage
 (function(){
   function decodeToken(token){
     try{
@@ -8,7 +7,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function(){
-    // Toggle nav links based on token presence and validity
     try {
       const token = sessionStorage.getItem('token');
       const navProfile = document.getElementById('nav-profile');
@@ -39,6 +37,23 @@
     } catch(e) {
       console.warn('Error toggling nav links', e);
     }
+
+    // Brand logo redirect according to token/role
+    try{
+      const brand = document.getElementById('brandLogo');
+      if (brand) brand.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const token = sessionStorage.getItem('token');
+        const p = decodeToken(token) || {};
+        if (token && p.exp && (Date.now()/1000) <= p.exp) {
+          if ((p.roles||[]).includes('admin')) location.href = '/admin';
+          else location.href = '/dashboard';
+        } else {
+          sessionStorage.removeItem('token');
+          location.href = '/signIn';
+        }
+      });
+    }catch(e){/* noop */}
     const signInForm = document.getElementById('signInForm');
     if (signInForm) {
       signInForm.addEventListener('submit', async (e)=>{
