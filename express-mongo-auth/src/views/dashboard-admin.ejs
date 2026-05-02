@@ -1,0 +1,18 @@
+<%- include('_header', { title: 'Admin Dashboard' }) %>
+
+<h4>Administración</h4>
+<p>Listado de usuarios:</p>
+<table class="striped">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Nombre</th>
+      <th>Roles</th>
+      <th>Registrado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody id="usersTable">Cargando...</tbody>
+</table>
+
+<%- include('_footer') %>

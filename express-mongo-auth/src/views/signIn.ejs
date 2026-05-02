@@ -1,0 +1,21 @@
+<%- include('_header', { title: 'Sign In' }) %>
+
+<div class="row">
+  <form id="signInForm" class="col s12">
+    <div class="row">
+      <div class="input-field col s12">
+        <input id="email" type="email" class="validate" required>
+        <label for="email">Email</label>
+      </div>
+      <div class="input-field col s12">
+        <input id="password" type="password" class="validate" required>
+        <label for="password">Password</label>
+      </div>
+      <div class="col s12">
+        <button class="btn waves-effect waves-light" type="submit">Sign In</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include('_footer') %>

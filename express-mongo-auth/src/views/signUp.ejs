@@ -1,0 +1,37 @@
+<%- include('_header', { title: 'Sign Up' }) %>
+
+<div class="row">
+  <form id="signUpForm" class="col s12">
+    <div class="row">
+      <div class="input-field col s6">
+        <input id="name" type="text" required>
+        <label for="name">Name</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="lastName" type="text" required>
+        <label for="lastName">Last Name</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="phoneNumber" type="text" required>
+        <label for="phoneNumber">Phone</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="birthdate" type="date" required>
+        <label for="birthdate">Birthdate</label>
+      </div>
+      <div class="input-field col s12">
+        <input id="email" type="email" required>
+        <label for="email">Email</label>
+      </div>
+      <div class="input-field col s12">
+        <input id="password" type="password" required>
+        <label for="password">Password</label>
+      </div>
+      <div class="col s12">
+        <button class="btn waves-effect waves-light" type="submit">Sign Up</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include('_footer') %>
